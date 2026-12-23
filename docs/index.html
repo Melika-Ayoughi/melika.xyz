@@ -19,11 +19,20 @@
     .timeline .date { width: 165px; font-weight: 700; }
     .timeline .title { padding-top: 14px; padding-bottom: 10px; }
     @media (max-width: 600px) { .timeline .date { width: 95px; } }
+    /* Animated strips in the empty side margins; hidden when the window is too narrow */
+    .side { display: none; }
+    @media (min-width: 1200px) {
+      .side { display: block; position: fixed; top: 0; height: 100vh; width: calc((100vw - 800px) / 2 - 40px); max-width: 24vh; object-fit: contain; opacity: 0.8; filter: brightness(1.02); pointer-events: none; }
+      .side.left { left: calc((100vw - 800px) / 4); transform: translateX(-50%); }
+      .side.right { right: calc((100vw - 800px) / 4); transform: translateX(50%) scaleX(-1); }
+    }
     .themes p { margin: 0.8em 0; }
   </style>
 </head>
 
 <body>
+  <video class="side left" autoplay muted loop playsinline aria-hidden="true" src="./images/egoobjects_side.mp4"></video>
+  <video class="side right" autoplay muted loop playsinline aria-hidden="true" src="./images/egoobjects_side.mp4"></video>
 
   <table style="width:100%;max-width:800px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;"><tbody>
     <tr style="padding:0px">
